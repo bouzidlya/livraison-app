@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= titre %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <header>
+    <h1>📦 <%= titre %></h1>
+    <p>
+      Connecté en tant que <strong id="pseudo">…</strong> —
+      <span id="statut">Connexion en cours…</span>
+    </p>
+  </header>
+
+  <main>
+    <!-- ===== Formulaire d'ajout ===== -->
+    <section class="carte">
+      <h2>Nouvelle livraison</h2>
+      <form id="form-livraison">
+        <input type="text" name="destinataire" placeholder="Destinataire" required>
+        <input type="text" name="adresse" placeholder="Adresse" required>
+        <input type="number" name="poids" placeholder="Poids (kg)" min="0.1" step="0.1" required>
+        <input type="number" name="distance" placeholder="Distance (km)" min="0" step="1" required>
+
+        <select name="mode">
+          <% modes.forEach(function (mode) { %>
+            <option value="<%= mode.code %>">
+              <%= mode.label %> (<%= mode.delai %>)
+            </option>
+          <% }); %>
+        </select>
+
+        <button type="submit">➕ Ajouter</button>
+      </form>
+      <p id="erreur" class="erreur"></p>
+    </section>
+
+    <!-- ===== Tableau des livraisons (rempli en temps réel par client.js) ===== -->
+    <section class="carte">
+      <h2>Livraisons (<span id="compteur">0</span>)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>N°</th><th>Destinataire</th><th>Colis</th><th>Mode</th>
+            <th>Prix</th><th>Statut</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="liste"></tbody>
+      </table>
+    </section>
+
+    <!-- ===== Journal des événements en direct ===== -->
+    <section class="carte">
+      <h2>Journal en direct</h2>
+      <ul id="journal"></ul>
+    </section>
+  </main>
+
+  <!-- Cette bibliothèque client est servie automatiquement par socket.io -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/client.js"></script>
+</body>
+</html>

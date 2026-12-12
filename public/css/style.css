@@ -1,0 +1,20 @@
+* { box-sizing: border-box; }
+body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; color: #1f2937; }
+header { background: #1e3a8a; color: white; padding: 1rem 2rem; }
+header h1 { margin: 0 0 0.3rem; }
+header p { margin: 0; }
+main { max-width: 1000px; margin: 1.5rem auto; padding: 0 1rem; display: grid; gap: 1.5rem; }
+.carte { background: white; border-radius: 10px; padding: 1.2rem; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+.carte h2 { margin-top: 0; }
+form { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+input, select { padding: 0.5rem; border: 1px solid #d1d5db; border-radius: 6px; flex: 1 1 150px; }
+button { padding: 0.5rem 0.9rem; border: none; border-radius: 6px; background: #2563eb; color: white; cursor: pointer; }
+button:hover { background: #1d4ed8; }
+button:disabled { background: #9ca3af; cursor: not-allowed; }
+button.danger { background: #dc2626; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 0.6rem; border-bottom: 1px solid #e5e7eb; vertical-align: middle; }
+.badge { background: #dbeafe; color: #1e40af; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.85rem; }
+.erreur { color: #dc2626; margin: 0.6rem 0 0; min-height: 1.2rem; }
+#journal { list-style: none; padding: 0; margin: 0; max-height: 200px; overflow-y: auto; }
+#journal li { padding: 0.3rem 0; border-bottom: 1px dashed #e5e7eb; font-size: 0.9rem; }
