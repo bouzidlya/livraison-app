@@ -1,23 +1,19 @@
 const Subject = require('./Subject');
 const Delivery = require('./Delivery');
-const pricing = require('./pricingStrategies');   // on garde l'objet entier, pas de déstructuration
+const pricing = require('./pricingStrategies');   
 
-// SINGLETON : variable au niveau du FICHIER, qui contiendra l'unique instance.
-// Elle remplace "static #instance". Au départ : null (rien).
 let instanceUnique = null;
 
 class DeliveryStore extends Subject {
   constructor() {
-    super();   // initialise Subject (la liste _observers)
-    // Garde-fou : interdit un deuxième "new" si l'instance existe déjà
+    super();  
     if (instanceUnique !== null) {
       throw new Error('Utilise DeliveryStore.getInstance() au lieu de "new DeliveryStore()"');
     }
-    this._deliveries = [];   // nos données en mémoire
-    this._nextId = 1;        // compteur d'identifiants
+    this._deliveries = [];   
+    this._nextId = 1;        
   }
 
-  // Seule porte d'entrée : crée l'instance au 1er appel, la renvoie ensuite
   static getInstance() {
     if (instanceUnique === null) {
       instanceUnique = new DeliveryStore();
@@ -25,7 +21,6 @@ class DeliveryStore extends Subject {
     return instanceUnique;
   }
 
-  // Renvoie une COPIE de chaque livraison (on protège le tableau interne)
   getAll() {
     const copies = [];
     for (let i = 0; i < this._deliveries.length; i = i + 1) {
@@ -34,17 +29,14 @@ class DeliveryStore extends Subject {
     return copies;
   }
 
-  // ---------- AJOUTER ----------
   add(donnees, auteur) {
-    // STRATEGY : on récupère la stratégie du mode, puis on calcule le prix
     const strategy = pricing.getStrategy(donnees.mode);
     const calculateur = new pricing.PriceCalculator(strategy);
     const prix = calculateur.calculate(donnees.poids, donnees.distance);
 
-    // On remplit la fiche champ par champ (à la place du "...")
     const infos = {};
     infos.id = this._nextId;
-    this._nextId = this._nextId + 1;       // à la place de "this.#nextId++"
+    this._nextId = this._nextId + 1;    
     infos.destinataire = donnees.destinataire;
     infos.adresse = donnees.adresse;
     infos.poids = donnees.poids;
@@ -56,11 +48,10 @@ class DeliveryStore extends Subject {
 
     const livraison = new Delivery(infos);
     this._deliveries.push(livraison);
-    this._publier('added', livraison, auteur);   // OBSERVER : on prévient tout le monde
+    this._publier('added', livraison, auteur);   
     return livraison;
   }
 
-  // ---------- MODIFIER ----------
   advanceStatus(id, auteur) {
     const livraison = this._trouver(id);
     livraison.avancerStatut();
@@ -68,11 +59,9 @@ class DeliveryStore extends Subject {
     return livraison;
   }
 
-  // ---------- SUPPRIMER ----------
   remove(id, auteur) {
-    const livraison = this._trouver(id);   // lance une erreur si l'id n'existe pas
+    const livraison = this._trouver(id);   
 
-    // On garde toutes les livraisons sauf celle à supprimer
     const reste = [];
     for (let i = 0; i < this._deliveries.length; i = i + 1) {
       if (this._deliveries[i].id !== id) {
@@ -85,9 +74,7 @@ class DeliveryStore extends Subject {
     return livraison;
   }
 
-  // ---------- Méthodes internes (le "_" signale : usage interne) ----------
 
-  // Recherche linéaire d'une livraison par son id
   _trouver(id) {
     for (let i = 0; i < this._deliveries.length; i = i + 1) {
       if (this._deliveries[i].id === id) {
@@ -97,7 +84,6 @@ class DeliveryStore extends Subject {
     throw new Error('Livraison #' + id + ' introuvable');
   }
 
-  // Copie d'un objet : on recopie chaque propriété une par une
   _copier(objet) {
     const copie = {};
     for (const cle in objet) {
@@ -109,10 +95,10 @@ class DeliveryStore extends Subject {
   // Prépare le paquet d'information et appelle notify() (hérité de Subject)
   _publier(type, livraison, auteur) {
     const evenement = {};
-    evenement.type = type;                          // 'added', 'updated' ou 'removed'
+    evenement.type = type;                          
     evenement.auteur = auteur;
     evenement.delivery = this._copier(livraison);
-    evenement.deliveries = this.getAll();           // liste complète à jour
+    evenement.deliveries = this.getAll();           
     this.notify(evenement);
   }
 }

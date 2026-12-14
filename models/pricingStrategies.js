@@ -1,4 +1,3 @@
-// ---------- Le contrat : toute stratégie a code, label, delai et calculate() ----------
 class PricingStrategy {
   constructor(code, label, delai) {
     this.code = code;
@@ -11,7 +10,6 @@ class PricingStrategy {
   }
 }
 
-// ---------- Les trois stratégies : une formule chacune ----------
 class StandardStrategy extends PricingStrategy {
   constructor() {
     super('standard', 'Standard', '3 à 5 jours');
@@ -39,14 +37,11 @@ class VipStrategy extends PricingStrategy {
   }
 }
 
-// ---------- Le catalogue : un simple tableau (à la place de la Map) ----------
 const catalogue = [];
 catalogue.push(new StandardStrategy());
 catalogue.push(new ExpressStrategy());
 catalogue.push(new VipStrategy());
 
-// Recherche linéaire par code. Le "if" ici CHERCHE dans le catalogue,
-// il ne choisit pas une formule : ce n'est donc pas un if/else sur les modes.
 function getStrategy(code) {
   for (let i = 0; i < catalogue.length; i = i + 1) {
     if (catalogue[i].code === code) {
@@ -56,7 +51,6 @@ function getStrategy(code) {
   throw new Error('Mode de livraison inconnu : "' + code + '"');
 }
 
-// Liste des modes pour le menu déroulant de la vue
 function listModes() {
   const resultat = [];
   for (let i = 0; i < catalogue.length; i = i + 1) {
@@ -69,7 +63,6 @@ function listModes() {
   return resultat;
 }
 
-// ---------- Le contexte : tient une stratégie sans savoir laquelle ----------
 class PriceCalculator {
   constructor(strategy) {
     this.strategy = strategy;

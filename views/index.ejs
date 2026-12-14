@@ -9,7 +9,7 @@
 <body>
 
   <header>
-    <h1>📦 <%= titre %></h1>  //how to do it in ejs?
+    <h1>📦 <%= titre %></h1>  
     <p>
       Connecté en tant que <strong id="pseudo">…</strong> —
       <span id="statut">Connexion en cours…</span>
@@ -17,7 +17,6 @@
   </header>
 
   <main>
-    <!-- ===== Formulaire d'ajout ===== -->
     <section class="carte">
       <h2>Nouvelle livraison</h2>
       <form id="form-livraison">
@@ -39,7 +38,6 @@
       <p id="erreur" class="erreur"></p>
     </section>
 
-    <!-- ===== Tableau des livraisons (rempli en temps réel par client.js) ===== -->
     <section class="carte">
       <h2>Livraisons (<span id="compteur">0</span>)</h2>
       <table>
@@ -53,14 +51,12 @@
       </table>
     </section>
 
-    <!-- ===== Journal des événements en direct ===== -->
     <section class="carte">
       <h2>Journal en direct</h2>
       <ul id="journal"></ul>
     </section>
   </main>
 
-  <!-- Cette bibliothèque client est servie automatiquement par socket.io -->
   <script src="/socket.io/socket.io.js"></script>
   <script src="/js/client.js"></script>
 </body>
